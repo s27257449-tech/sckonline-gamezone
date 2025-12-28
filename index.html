@@ -1,0 +1,81 @@
+[11:37 am, 28/12/2025] Shankar store: <h2>Tic-Tac-Toe</h2>
+<div id="ticTacToeBoard" style="display:grid;grid-template-columns:100px 100px 100px;grid-gap:5px;">
+  <button onclick="makeMove(this,0)"></button>
+  <button onclick="makeMove(this,1)"></button>
+  <button onclick="makeMove(this,2)"></button>
+  <button onclick="makeMove(this,3)"></button>
+  <button onclick="makeMove(this,4)"></button>
+  <button onclick="makeMove(this,5)"></button>
+  <button onclick="makeMove(this,6)"></button>
+  <button onclick="makeMove(this,7)"></button>
+  <button onclick="makeMove(this,8)"></button>
+</div>
+<script>
+let board = ["","","","","","","","",""];
+let turn = "X";
+function makeMove(btn,index){
+  if(board[index]===""){
+    board[index]=turn;
+    btn.innerText=turn;
+    turn = turn==="X"?"O":"X";
+    checkWinner();
+  }
+}
+function checkWinner(){
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(let w of wins){
+    if(board[w[0]] && board[w[0]]===board[w[1]] && board[w[1]]===board[w[2]]){
+      alert(board[w[0]]+" Wins!");
+      board.fill("");
+      document.querySelectorAll("#ticTacToeBoard button").forEach(b=>b.innerText="");
+    }
+  }
+}
+</script>
+[11:37 am, 28/12/2025] Shankar store: <h2>Snake Game</h2>
+<canvas id="snake" width="200" height="200" style="border:1px solid black;"></canvas>
+<script>
+const canvas = document.getElementById("snake");
+const ctx = canvas.getContext("2d");
+let box = 20;
+let snake = [{x:40,y:40}];
+let food = {x:Math.floor(Math.random()*10)*box, y:Math.floor(Math.random()*10)*box};
+let dx = box, dy = 0;
+
+document.addEventListener("keydown", direction);
+function direction(e){
+  if(e.key==="ArrowUp"){dx=0;dy=-box;}
+  else if(e.key==="ArrowDown"){dx=0;dy=box;}
+  else if(e.key==="ArrowLeft"){dx=-box;dy=0;}
+  else if(e.key==="ArrowRight"){dx=box;dy=0;}
+}
+
+function draw(){
+  ctx.fillStyle="black"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="lime";
+  snake.forEach(s=>ctx.fillRect(s.x,s.y,box,box));
+  ctx.fillStyle="red"; ctx.fillRect(food.x,food.y,box,box);
+  let head={x:snake[0].x+dx, y:snake[0].y+dy};
+  if(head.x<0||head.y<0||head.x>=canvas.width||head.y>=canvas.height||snake.some(s=>s.x===head.x && s.y===head.y)){alert("Game Over"); snake=[{x:40,y:40}]; dx=box; dy=0;}
+  else snake.unshift(head);
+  if(head.x===food.x && head.y===food.y){food={x:Math.floor(Math.random()*10)*box, y:Math.floor(Math.random()*10)*box};} 
+  else snake.pop();
+}
+setInterval(draw,200);
+</script>
+[11:37 am, 28/12/2025] Shankar store: <h2>Rock Paper Scissors</h2>
+<button onclick="play('rock')">Rock</button>
+<button onclick="play('paper')">Paper</button>
+<button onclick="play('scissors')">Scissors</button>
+<p id="result"></p>
+<script>
+function play(user){
+  let choices = ["rock","paper","scissors"];
+  let comp = choices[Math.floor(Math.random()*3)];
+  let res="";
+  if(user===comp) res="Draw!";
+  else if((user==="rock" && comp==="scissors")||(user==="scissors" && comp==="paper")||(user==="paper" && comp==="rock")) res="You Win!";
+  else res="Computer Wins!";
+  document.getElementById("result").innerText="Computer: "+comp+" → "+res;
+}
+</script>
